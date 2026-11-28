@@ -1,0 +1,16 @@
+name: Restore istore branch
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Restore branch via API
+        run: |
+          curl -f -X POST \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/c3ww93/DAED-AX1800PRO-MINI/git/refs \
+            -d '{"ref":"refs/heads/istore","sha":"a2a6f23ec4a96b062369d6691396824bf3fd2745"}'
